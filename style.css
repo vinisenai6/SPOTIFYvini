@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: "Roboto", sans-serif;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 300px;
+    background-color: #000;
+    padding: 24px;
+    padding-bottom: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.nav-logo i {
+    font-size: 32px;
+    color: #1ed760;
+}
+
+.nav-library {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-library i,
+.nav-library p {
+    color: #b7b3b6;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* CARDS SIDEBAR */
+.nav-playlist,
+.nav-podcast {
+    background-color: #242424;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.nav-playlist h5,
+.nav-podcast h5 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.nav-playlist p,
+.nav-podcast p {
+    font-size: 12px;
+    color: #b7b3b6;
+}
+
+/* BOTÕES */
+.nav-playlist button,
+.nav-podcast button {
+    background-color: #fff;
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 16px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.nav-playlist button:hover,
+.nav-podcast button:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.nav-footer {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-footer a {
+    color: #b7b3b6;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.nav-footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* BOTÃO IDIOMA */
+.nav-lang-button {
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 8px 12px;
+    margin-top: 16px;
+    cursor: pointer;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.nav-lang-button:hover {
+    transform: scale(1.05);
+    background-color: #1f1f1f;
+}
+
+/* MAIN */
+main {
+    flex: 1;
+    background: linear-gradient(to bottom, #1f1f1f, #121212);
+    overflow-y: auto;
+    padding: 20px 32px;
+}
+
+/* SEARCH */
+.search-bar {
+    background-color: #242424;
+    padding: 12px 16px;
+    border-radius: 500px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.search-bar i {
+    color: #b7b3b6;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: #b7b3b6;
+}
+
+/* TITULOS */
+.content h2 {
+    margin: 24px 0 16px;
+    font-size: 24px;
+}
+
+/* GRID */
+.artists-grid,
+.albums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+/* CARDS */
+.artist-card,
+.album-card {
+    background-color: #181818;
+    padding: 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.artist-card:hover,
+.album-card:hover {
+    background-color: #282828;
+    transform: translateY(-5px);
+}
+
+/* LINKS DOS CARDS */
+.artist-card a,
+.album-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* IMAGENS */
+.artist-card img,
+.album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+
+.artist-card img {
+    border-radius: 50%;
+}
+
+.album-card img {
+    border-radius: 8px;
+}
+
+/* TEXTOS */
+.artist-card h3,
+.album-card h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.artist-card p,
+.album-card p {
+    font-size: 14px;
+    color: #b7b3b6;
+}
+
+/* SCROLL */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #535353;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7a7a7a;
+}
+
+/* 📱 RESPONSIVO */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .artists-grid,
+    .albums-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+}
